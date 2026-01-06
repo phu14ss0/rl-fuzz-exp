@@ -1,0 +1,4 @@
+[submodule "docker-setup/AFL"]
+	path = docker-setup/AFL
+	url = git@github.com:infosec-sogang/AFL.git
+	branch = timestamp
