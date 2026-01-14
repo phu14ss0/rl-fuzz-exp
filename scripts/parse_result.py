@@ -8,7 +8,11 @@ COVERAGE_LOG_NAME = "coverage.txt"
 # Compute the average of code coverage at time point 't' second.
 def compute_cov_at(outdir, iter_cnt, bench_name, t):
     line_sum = 0
+    line_min = 0
+    line_max = 0
     branch_sum = 0
+    branch_min = 0
+    branch_max = 0
     for i in range(0, iter_cnt):
         bench_dir = os.path.join(outdir, "%s-%d" % (bench_name, i))
         cov_path = os.path.join(bench_dir, COVERAGE_LOG_NAME)
@@ -26,18 +30,30 @@ def compute_cov_at(outdir, iter_cnt, bench_name, t):
                 break
             cur_line = line
             cur_branch = branch
+
         line_sum += cur_line
+        if line_min == 0 or cur_line < line_min:
+            line_min = cur_line
+        if cur_line > line_max:
+            line_max = cur_line
+
         branch_sum += cur_branch
+        if branch_min == 0 or cur_branch < branch_min:
+            branch_min = cur_branch
+        if cur_branch > branch_max:
+            branch_max = cur_branch
 
     line_avg = line_sum / iter_cnt
     branch_avg = branch_sum / iter_cnt
-    return (line_avg, branch_avg)
+    return (line_avg, line_min, line_max), (branch_avg, branch_min, branch_max)
 
 
 def plot_coverage(outdir, plot_unit, timelimit, iter_cnt, bench_name):
     for t in range(0, timelimit + 1, plot_unit):
-        line, branch = compute_cov_at(outdir, iter_cnt, bench_name, t)
-        print("%d sec: %d lines, %d branches" % (t, line, branch))
+        line_cov, branch_cov = compute_cov_at(outdir, iter_cnt, bench_name, t)
+        line_str = "%d (%d ~ %d)" % line_cov
+        branch_str = "%d (%d ~ %d)" % branch_cov
+        print("%d sec: %s lines, %s branches" % (t, line_str, branch_str))
 
 
 def parse_each_bench(outdir, plot_unit, timelimit, iter_cnt):
