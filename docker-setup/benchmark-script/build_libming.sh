@@ -8,18 +8,9 @@ cp -r /benchmark/src/libming ./
 
 cd libming
 
-cp /workspace/patches/swf4compiler.flex ./src/actioncompiler/swf4compiler.flex
-cp /workspace/patches/swf5compiler.flex ./src/actioncompiler/swf5compiler.flex
+./autogen.sh || exit 1
+./configure --disable-shared --disable-freetype || exit 1
 
-./autogen.sh
-./configure --disable-shared
-
-make || exit 1
-make install || exit 1
-
-ldconfig
+make # This command raises error, but swftophp is successfully created.
 
 cp "util/$OUTPUT_BIN" "$INSTALL_DIR"/ || exit 1
-
-echo "--- 빌드 및 $INSTALL_DIR 복사 성공 (모드: $BUILD_MODE) ---"
-exit 0

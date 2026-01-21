@@ -14,4 +14,7 @@ TARGETS = [
     ("xml2_read_fuzzer","xml", "@@"),
     ("libpng_read_fuzzer","png","@@"),
     ("djpeg", "jpeg", "@@"),
+    ("mp42aac", "mp4", "@@ 1"),
+    ("swftophp", "swf", "@@"),
+    ("idlc", "idl", "@@"),
 ]

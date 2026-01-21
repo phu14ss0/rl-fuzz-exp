@@ -2,7 +2,7 @@
 
 INSTALL_DIR="/build_output"
 BUILD_DIR="cmakebuild"
-OUTPUT_BIN="fuzz_sample_deser"
+OUTPUT_BIN="idlc"
 
 rm -rf /build_output/*
 rm -rf ./cyclonedds

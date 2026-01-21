@@ -27,8 +27,8 @@ cp /build_output/* /benchmark/bin/cov/ || exit 1
 ./build_bento4.sh coverage || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-# ./build_libming.sh coverage || exit 1
-# cp /build_output/* /benchmark/bin/cov/ || exit 1
+./build_libming.sh coverage || exit 1
+cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-# ./build_cyclonedds.sh coverage || exit 1
-# cp /build_output/* /benchmark/bin/cov/ || exit 1
+./build_cyclonedds.sh coverage || exit 1
+cp /build_output/* /benchmark/bin/cov/ || exit 1

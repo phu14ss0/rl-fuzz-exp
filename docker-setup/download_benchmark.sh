@@ -40,7 +40,7 @@ cd ..
 # libming
 git clone https://github.com/libming/libming.git
 cd libming
-git checkout 04aee5
+git checkout ming-0_4_7
 cd ..
 
 # cyclonedds

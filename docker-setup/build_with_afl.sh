@@ -27,8 +27,8 @@ cp /build_output/* /benchmark/bin/afl/ || exit 1
 ./build_bento4.sh afl || exit 1
 cp /build_output/* /benchmark/bin/afl/ || exit 1
 
-# ./build_libming.sh afl || exit 1
-# cp /build_output/* /benchmark/bin/afl/ || exit 1
+./build_libming.sh afl || exit 1
+cp /build_output/* /benchmark/bin/afl/ || exit 1
 
-# ./build_cyclonedds.sh afl || exit 1
-# cp /build_output/* /benchmark/bin/afl/ || exit 1
+./build_cyclonedds.sh afl || exit 1
+cp /build_output/* /benchmark/bin/afl/ || exit 1
