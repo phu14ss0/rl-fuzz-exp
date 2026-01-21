@@ -6,9 +6,7 @@ MEM_PER_CONTAINER = 2
 
 # Each line represents <program, seed format, cmdline argument>
 TARGETS = [
-    ("jhead", "jpeg", "@@"),
     ("tiff_read_rgba_fuzzer","tiff", "@@"),
-    ("file","testfile", "-m /workspace/magic @@"),
     ("nm","elf", "-C @@"),
     ("objdump","elf", "-D @@"),
     ("readelf","elf", "-a @@"),

@@ -9,12 +9,6 @@ export CXXFLAGS="-g -fprofile-instr-generate -fcoverage-mapping"
 export LDFLAGS="-fprofile-instr-generate"
 export PATH=/usr/lib/llvm-18/bin:$PATH
 
-./build_jhead.sh coverage || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_file.sh coverage || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
 ./build_libtiff.sh coverage || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 

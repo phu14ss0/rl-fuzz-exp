@@ -3,18 +3,6 @@
 mkdir /benchmark/src
 cd /benchmark/src
 
-# jhead
-git clone https://github.com/Matthias-Wandel/jhead.git || exit 1
-cd jhead
-git checkout f0a884
-cd ..
-
-# file
-git clone https://github.com/file/file.git || exit 1
-cd file
-git checkout d17d8e
-cd ..
-
 # libtiff
 wget https://download.osgeo.org/libtiff/tiff-4.2.0.tar.gz || exit 1
 tar -xf tiff-4.2.0.tar.gz

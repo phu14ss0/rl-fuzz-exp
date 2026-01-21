@@ -9,12 +9,6 @@ export CXXFLAGS="-g -fno-omit-frame-pointer -O0"
 
 export AFL_CFG_DIR="/output"
 
-./build_jhead.sh afl || exit 1
-cp /build_output/* /benchmark/bin/afl/ || exit 1
-
-./build_file.sh afl || exit 1
-cp /build_output/* /benchmark/bin/afl/ || exit 1
-
 ./build_libtiff.sh afl || exit 1
 cp /build_output/* /benchmark/bin/afl/ || exit 1
 
