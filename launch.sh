@@ -1,2 +1,2 @@
 #!/bin/bash
-docker run --privileged --rm -itd --security-opt seccomp=unconfined cfuzz
+docker run --privileged --rm -it --security-opt seccomp=unconfined cfuzz
