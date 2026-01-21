@@ -1,6 +1,9 @@
 #!/bin/bash
 
-rm -rf /build_output/*
+INSTALL_DIR="/build_output"
+OUTPUT_BIN="libpng_read_fuzzer"
+
+rm -rf "$INSTALL_DIR"/*
 rm -rf ./libpng
 cp -r /benchmark/src/libpng ./
 
@@ -11,7 +14,7 @@ make || exit 1
 
 cp /workspace/harness/libpng/libpng_read_fuzzer.c ./
 $CC $CFLAGS -I. \
-     libpng_read_fuzzer.c -o libpng_read_fuzzer \
+     libpng_read_fuzzer.c -o $OUTPUT_BIN \
      $LDFLAGS .libs/libpng17.a $LIBS -lz -lm || exit 1
 
-cp libpng_read_fuzzer /build_output/ || exit 1
+cp "./$OUTPUT_BIN" "$INSTALL_DIR/" || exit 1

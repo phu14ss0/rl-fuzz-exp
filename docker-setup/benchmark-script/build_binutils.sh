@@ -1,6 +1,8 @@
 #!/bin/bash
 
-rm -rf /build_output/*
+INSTALL_DIR="/build_output"
+
+rm -rf "$INSTALL_DIR"/*
 rm -rf ./binutils
 cp -r /benchmark/src/binutils ./
 
@@ -10,11 +12,7 @@ CONFIG_OPTIONS="--disable-shared --disable-gdb \
                  --disable-sim --disable-ld"
 ./configure $CONFIG_OPTIONS || exit 1
 make || exit 1
-cp binutils/readelf /build_output/readelf || exit 1
-cp binutils/nm-new /build_output/nm || exit 1
-cp binutils/objdump /build_output/objdump || exit 1
-cp binutils/strip-new /build_output/strip || exit 1
-
-# Uncomment these line after stablized.
-#cd ../
-#rm -rf ./binutils
+cp binutils/readelf "$INSTALL_DIR/readelf" || exit 1
+cp binutils/nm-new "$INSTALL_DIR/nm" || exit 1
+cp binutils/objdump "$INSTALL_DIR/objdump" || exit 1
+cp binutils/strip-new "$INSTALL_DIR/strip" || exit 1

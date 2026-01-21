@@ -3,7 +3,7 @@
 INSTALL_DIR="/build_output"
 OUTPUT_BIN="mp42aac"
 
-rm -rf /build_output/*
+rm -rf "$INSTALL_DIR"/*
 rm -rf ./Bento4
 cp -r /benchmark/src/Bento4 ./
 
@@ -20,10 +20,4 @@ cmake ..\
 
 make "$OUTPUT_BIN" -j$(nproc) || exit 1
 
-cp ./"$OUTPUT_BIN" "$INSTALL_DIR"/ || exit 1
-
-if [ -f "$INSTALL_DIR/$OUTPUT_BIN" ]; then
-    exit 0
-else
-    exit 1
-fi
+cp "./$OUTPUT_BIN" "$INSTALL_DIR/" || exit 1
