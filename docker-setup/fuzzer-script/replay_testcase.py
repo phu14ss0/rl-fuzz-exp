@@ -25,7 +25,7 @@ def get_coverage(log_path):
                 return (line_total, line_missed,br_total, br_missed)
 
 
-def replay_testcase(prog, argument, tc_csv, output_path):
+def replay_testcase(prog, cmdline, input_name, tc_csv, output_path):
     print("[*] Calculating coverage for %s" % prog)
     with open(tc_csv, "r") as f:
         tc_lines = f.readlines()
@@ -35,8 +35,11 @@ def replay_testcase(prog, argument, tc_csv, output_path):
         tokens = row.split('",')
         input_file = tokens[0][1:]
         found_time = int(tokens[1])
-        arg_rep = argument.replace("@@", input_file)
-        cmd = "LLVM_PROFILE_FILE=\"/coverage/%d.profraw\" timeout -k 30 300 %s %s" % (ind, prog, arg_rep)
+        if input_name == "":
+            cmdline = cmdline + " < " + input_file
+        else:
+            run_cmd("cp %s %s" % (input_file, input_name))
+        cmd = "LLVM_PROFILE_FILE=\"/coverage/%d.profraw\" timeout -k 30 300 %s %s" % (ind, prog, cmdline)
         print("[*] Running: %s" % cmd)
         run_cmd(cmd)
         if ind == 1:
@@ -58,8 +61,8 @@ def replay_testcase(prog, argument, tc_csv, output_path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5:
-        print("Usage: %s <progpath> <argument> <testcase CSV> <output path>" %
+    if len(sys.argv) != 6:
+        print("Usage: %s <progpath> <cmdline> <input> <TC csv> <outpath>" %
                 sys.argv[0])
         sys.exit(1)
-    replay_testcase(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4])
+    replay_testcase(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5])

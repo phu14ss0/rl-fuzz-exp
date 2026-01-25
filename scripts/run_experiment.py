@@ -20,9 +20,9 @@ def spawn_container(container, worker_id):
     run_cmd(cmd)
 
 
-def run_fuzzing(container, fuzzer, timelimit, prog, seed, cmdline):
-    cmd = "/workspace/fuzzer-script/run_fuzzer.sh %s %d %s %s '%s'" % \
-            (fuzzer, timelimit, prog, seed, cmdline)
+def run_fuzzing(container, fuzzer, timelimit, prog, seed, cmdline, input_file):
+    cmd = "/workspace/fuzzer-script/run_fuzzer.sh %s %d %s %s '%s' '%s'" % \
+            (fuzzer, timelimit, prog, seed, cmdline, input_file)
     run_cmd_in_docker(container, cmd, check=False)
 
 
@@ -40,12 +40,12 @@ def worker(worker_id, fuzzer, timelimit, outdir_base):
     while True:
         try:
             (target, nth) = work_queue.get_nowait()
-            prog, seed, cmdline = target
+            prog, seed, cmdline, input_file = target
             container = "%s-%d" % (prog, nth)
             outdir = os.path.join(outdir_base, container)
             print_log("Worker #%d is running %s" % (worker_id, container))
             spawn_container(container, worker_id)
-            run_fuzzing(container, fuzzer, timelimit, prog, seed, cmdline)
+            run_fuzzing(container, fuzzer, timelimit, prog, seed, cmdline, input_file)
             copy_output(container, outdir)
             cleanup_container(container)
         except queue.Empty:

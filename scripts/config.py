@@ -6,15 +6,15 @@ MEM_PER_CONTAINER = 2
 
 # Each line represents <program, seed format, cmdline argument>
 TARGETS = [
-    ("tiff_read_rgba_fuzzer","tiff", "@@"),
-    ("nm","elf", "-C @@"),
-    ("objdump","elf", "-D @@"),
-    ("readelf","elf", "-a @@"),
-    ("strip","elf", "@@ -o /tmp/trash"),
-    ("xml2_read_fuzzer","xml", "@@"),
-    ("libpng_read_fuzzer","png","@@"),
-    ("djpeg", "jpeg", "@@"),
-    ("mp42aac", "mp4", "@@ 1"),
-    ("swftophp", "swf", "@@"),
-    ("idlc", "idl", "@@"),
+    ("tiff_read_rgba_fuzzer","tiff", "input.tif", "input.tif"),
+    ("nm","elf", "-C input", "input"),
+    ("objdump","elf", "-D input", "input"),
+    ("readelf","elf", "-a input", "input"),
+    ("strip","elf", "input -o /tmp/trash", "input"),
+    ("xml2_read_fuzzer","xml", "input.xml", "input.xml"),
+    ("libpng_read_fuzzer","png","input.png", "input.png"),
+    ("djpeg", "jpeg", "input.jpg", "input.jpg"),
+    ("mp42aac", "mp4", "input.mp4 /tmp/trash", "input.mp4"),
+    ("swftophp", "swf", "input.swf", "input.swf"),
+    ("idlc", "idl", "input.idl", "input.idl"),
 ]

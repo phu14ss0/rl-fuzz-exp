@@ -1,7 +1,7 @@
 #!/bin/bash
 
-if [ $# -ne 5 ]; then
-    echo "Usage: $0 <fuzzer> <timelimit> <prog> <seed> <cmdline>"
+if [ $# -ne 6 ]; then
+    echo "Usage: $0 <fuzzer> <timelimit> <prog> <seed> <cmdline> <input_file>"
     exit 1
 fi
 
@@ -16,6 +16,5 @@ export AFL_SKIP_CRASHES=1
 
 date "+%s%3N" > "/output/start.txt"
 cp -r /benchmark/seed/$4 ./seed
-/workspace/fuzzer-script/run_$1.sh $2 $3 "$5"
 
-/workspace/fuzzer-script/replay_$1.sh $3 "$5"
+/workspace/fuzzer-script/run_$1.sh $2 $3 "$5" "$6"
