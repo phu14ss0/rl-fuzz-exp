@@ -9,32 +9,32 @@ export CXXFLAGS="-g -fprofile-instr-generate -fcoverage-mapping"
 export LDFLAGS="-fprofile-instr-generate -fcoverage-mapping"
 export PATH=/usr/lib/llvm-18/bin:$PATH
 
-./build_libtiff.sh coverage || exit 1
+./build_libtiff.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_binutils.sh coverage || exit 1
+./build_binutils.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_libxml2.sh coverage || exit 1
+./build_libxml2.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_libpng.sh coverage || exit 1
+./build_libpng.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_libjpeg.sh coverage || exit 1
+./build_libjpeg.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_bento4.sh coverage || exit 1
+./build_bento4.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_libming.sh coverage || exit 1
+./build_libming.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_cyclonedds.sh coverage || exit 1
+./build_cyclonedds.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_WavPack.sh coverage || exit 1
+./build_WavPack.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_tcpdump.sh coverage || exit 1
+./build_tcpdump.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
