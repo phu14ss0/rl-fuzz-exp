@@ -11,10 +11,13 @@ TARGETS = [
     ("objdump","elf", "-D input", "input"),
     ("readelf","elf", "-a input", "input"),
     ("strip","elf", "input -o /tmp/trash", "input"),
+    ("cxxfilt", "empty", "", ""),
     ("xml2_read_fuzzer","xml", "input.xml", "input.xml"),
     ("libpng_read_fuzzer","png","input.png", "input.png"),
     ("djpeg", "jpeg", "input.jpg", "input.jpg"),
     ("mp42aac", "mp4", "input.mp4 /tmp/trash", "input.mp4"),
     ("swftophp", "swf", "input.swf", "input.swf"),
     ("idlc", "idl", "input.idl", "input.idl"),
+    ("wavpack", "wav", "-y input.wav", "input.wav"),
+    ("tcpdump","pcap","-r input.pcap", "input.pcap"),
 ]

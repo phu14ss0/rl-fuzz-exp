@@ -25,6 +25,7 @@ RUN apt-get update && apt-get install -y \
     ninja-build libz3-dev zlib1g-dev libacl1-dev \
     libpcap-dev libboost-all-dev libeigen3-dev swig libjpeg-dev \
     liblzma-dev gcc-multilib g++-multilib \
+    gettext autopoint \
  && rm -rf /var/lib/apt/lists/*
 
 RUN ln -s /usr/bin/clang-12 /usr/bin/clang

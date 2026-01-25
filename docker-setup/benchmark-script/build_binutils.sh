@@ -16,3 +16,4 @@ cp binutils/readelf "$INSTALL_DIR/readelf" || exit 1
 cp binutils/nm-new "$INSTALL_DIR/nm" || exit 1
 cp binutils/objdump "$INSTALL_DIR/objdump" || exit 1
 cp binutils/strip-new "$INSTALL_DIR/strip" || exit 1
+cp binutils/cxxfilt "$INSTALL_DIR/cxxfilt" || exit 1

@@ -32,3 +32,9 @@ cp /build_output/* /benchmark/bin/afl/ || exit 1
 
 ./build_cyclonedds.sh afl || exit 1
 cp /build_output/* /benchmark/bin/afl/ || exit 1
+
+./build_WavPack.sh afl || exit 1
+cp /build_output/* /benchmark/bin/afl/ || exit 1
+
+./build_tcpdump.sh afl || exit 1
+cp /build_output/* /benchmark/bin/afl/ || exit 1
