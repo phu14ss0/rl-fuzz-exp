@@ -10,7 +10,7 @@ INPUT_OPTION=""
 if [ -n "$4" ]; then
   INPUT_OPTION="-f $4"
 fi
-timeout "$1" /fuzzer/afl/afl-fuzz -m none -i seed -o /output $INPUT_OPTION -- /benchmark/bin/afl/$2 $3 > afl.stdout
+timeout "$1" /fuzzer/afl/afl-fuzz -d -m none -i seed -o /output $INPUT_OPTION -- /benchmark/bin/afl/$2 $3 > afl.stdout
 
 /workspace/fuzzer-script/replay_testcase.py "/benchmark/bin/cov/$2" "$3" "$4" \
   "/output/tc_birth.csv" "/output/coverage.txt"
