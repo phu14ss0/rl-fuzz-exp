@@ -6,11 +6,11 @@
 # Arg4 : Input file name in the command line argument (if empty, it's STDIN)
 # Prerequisites: './seed' contains initial seed corpus.
 
+INPUT_OPTION=""
 if [ -n "$4" ]; then
-  timeout "$1" /fuzzer/afl/afl-fuzz -m none -i seed -o /output -f $4 -- /benchmark/bin/afl/$2 $3 > afl.stdout
-else
-  timeout "$1" /fuzzer/afl/afl-fuzz -m none -i seed -o /output -- /benchmark/bin/afl/$2 > afl.stdout
+  INPUT_OPTION="-f $4"
 fi
+timeout "$1" /fuzzer/afl/afl-fuzz -m none -i seed -o /output $INPUT_OPTION -- /benchmark/bin/afl/$2 $3 > afl.stdout
 
 /workspace/fuzzer-script/replay_testcase.py "/benchmark/bin/cov/$2" "$3" "$4" \
   "/output/tc_birth.csv" "/output/coverage.txt"
