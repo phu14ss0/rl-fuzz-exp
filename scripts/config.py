@@ -4,7 +4,7 @@ MAX_CONTAINER_NUM = 4
 # Memory limitation (in GB) for each container.
 MEM_PER_CONTAINER = 2
 
-# Each line represents <program, seed format, cmdline argument>
+# Each line represents <program, seed format, cmdline argument, input file>
 TARGETS = [
     ("tiff_read_rgba_fuzzer","tiff", "input.tif", "input.tif"),
     ("nm","elf", "-C input", "input"),
