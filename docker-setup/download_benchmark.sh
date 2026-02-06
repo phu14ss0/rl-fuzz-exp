@@ -55,13 +55,26 @@ cd WavPack
 git checkout 36b08d
 cd ..
 
-# tcpdump
+# libpcap
 wget https://github.com/the-tcpdump-group/libpcap/archive/refs/tags/libpcap-1.9.0.tar.gz || exit 1
 tar -xf libpcap-1.9.0.tar.gz
 rm libpcap-1.9.0.tar.gz
 mv libpcap-libpcap-1.9.0 libpcap-1.9.0
 
+# tcpdump
 git clone https://github.com/the-tcpdump-group/tcpdump.git || exit 1
 cd tcpdump
 git checkout 465a8f
 cd ..
+
+# nasm
+wget -O "nasm-2.15.05.tar.xz" "https://www.nasm.us/pub/nasm/releasebuilds/2.15.05/nasm-2.15.05.tar.xz"
+tar -xf nasm-2.15.05.tar.xz
+rm nasm-2.15.05.tar.xz
+mv nasm-2.15.05 nasm
+
+# libncurses-6.4
+wget "https://invisible-mirror.net/archives/ncurses/ncurses-6.4.tar.gz"
+tar -xzf ncurses-6.4.tar.gz
+rm ncurses-6.4.tar.gz
+mv ncurses-6.4 libncurses

@@ -38,3 +38,9 @@ cp /build_output/* /benchmark/bin/cov/ || exit 1
 
 ./build_tcpdump.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
+
+./build_nasm.sh || exit 1
+cp /build_output/* /benchmark/bin/cov/ || exit 1
+
+./build_libncurses.sh || exit 1
+cp /build_output/* /benchmark/bin/cov/ || exit 1

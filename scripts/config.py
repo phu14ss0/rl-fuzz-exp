@@ -20,4 +20,8 @@ TARGETS = [
     ("idlc", "idl", "input.idl", "input.idl"),
     ("wavpack", "wav", "-y input.wav", "input.wav"),
     ("tcpdump","pcap","-r input.pcap", "input.pcap"),
+    ("nasm", "asm", "-f elf64 -o /tmp/out.o input.asm", "input.asm"),
+    ("tic", "src", "input.src", "input.src"),
+    ("infotocap", "dat", "input.dat", "input.dat"),
+    ("captoinfo", "tc", "input.tc", "input.tc")
 ]
