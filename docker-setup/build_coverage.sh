@@ -21,19 +21,10 @@ cp /build_output/* /benchmark/bin/cov/ || exit 1
 ./build_libpng.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
-./build_libjpeg.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_bento4.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
 ./build_libming.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
 ./build_cyclonedds.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_WavPack.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1
 
 ./build_tcpdump.sh || exit 1

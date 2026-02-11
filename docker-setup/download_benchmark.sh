@@ -24,19 +24,6 @@ mv libxml2-2.9.12 libxml2
 # libpng
 git clone --branch libpng17 --single-branch https://github.com/pnggroup/libpng.git || exit 1
 
-
-# libjpeg
-wget https://www.ijg.org/files/jpegsrc.v9c.tar.gz
-tar -xzvf jpegsrc.v9c.tar.gz
-rm jpegsrc.v9c.tar.gz
-mv jpeg-9c libjpeg
-
-# Bento4
-git clone https://github.com/axiomatic-systems/Bento4.git
-cd Bento4
-git checkout 7ddec0
-cd ..
-
 # libming
 git clone https://github.com/libming/libming.git
 cd libming
@@ -47,12 +34,6 @@ cd ..
 git clone https://github.com/eclipse-cyclonedds/cyclonedds.git
 cd cyclonedds
 git checkout 53cf7c
-cd ..
-
-# WavPack
-git clone https://github.com/dbry/WavPack.git
-cd WavPack
-git checkout 36b08d
 cd ..
 
 # libpcap

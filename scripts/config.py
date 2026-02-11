@@ -14,14 +14,10 @@ TARGETS = [
     ("cxxfilt", "empty", "", ""),
     ("xml2_read_fuzzer","xml", "input.xml", "input.xml"),
     ("libpng_read_fuzzer","png","input.png", "input.png"),
-    ("djpeg", "jpeg", "input.jpg", "input.jpg"),
-    ("mp42aac", "mp4", "input.mp4 /tmp/trash", "input.mp4"),
     ("swftophp", "swf", "input.swf", "input.swf"),
     ("idlc", "idl", "input.idl", "input.idl"),
-    ("wavpack", "wav", "-y input.wav", "input.wav"),
     ("tcpdump","pcap","-r input.pcap", "input.pcap"),
     ("nasm", "asm", "-f elf64 -o /tmp/out.o input.asm", "input.asm"),
     ("tic", "src", "input.src", "input.src"),
     ("infotocap", "dat", "input.dat", "input.dat"),
-    ("captoinfo", "tc", "input.tc", "input.tc")
 ]

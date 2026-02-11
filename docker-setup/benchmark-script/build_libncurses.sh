@@ -16,5 +16,4 @@ make -j"$(nproc)" || exit 1
 make install V=1 || exit 1
 
 cp /tmp/ncurses-install/bin/tic "$INSTALL_DIR/tic" || exit 1
-cp /tmp/ncurses-install/bin/captoinfo "$INSTALL_DIR/captoinfo" || exit 1
 cp /tmp/ncurses-install/bin/infotocap "$INSTALL_DIR/infotocap" || exit 1
