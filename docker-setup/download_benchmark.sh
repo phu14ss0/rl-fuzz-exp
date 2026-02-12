@@ -25,18 +25,18 @@ mv libxml2-2.9.12 libxml2
 git clone --branch libpng17 --single-branch https://github.com/pnggroup/libpng.git || exit 1
 
 # libming
-git clone https://github.com/libming/libming.git
+git clone https://github.com/libming/libming.git || exit 1
 cd libming
 git checkout ming-0_4_7
 cd ..
 
 # cyclonedds
-git clone https://github.com/eclipse-cyclonedds/cyclonedds.git
+git clone https://github.com/eclipse-cyclonedds/cyclonedds.git || exit 1
 cd cyclonedds
 git checkout 53cf7c
 cd ..
 
-# libpcap
+# libpcap (Required for proper testing of tcpdump. Check the README of tcpdump.)
 wget https://github.com/the-tcpdump-group/libpcap/archive/refs/tags/libpcap-1.9.0.tar.gz || exit 1
 tar -xf libpcap-1.9.0.tar.gz
 rm libpcap-1.9.0.tar.gz
@@ -49,13 +49,13 @@ git checkout 465a8f
 cd ..
 
 # nasm
-wget -O "nasm-2.15.05.tar.xz" "https://www.nasm.us/pub/nasm/releasebuilds/2.15.05/nasm-2.15.05.tar.xz"
+wget -O nasm-2.15.05.tar.xz https://www.nasm.us/pub/nasm/releasebuilds/2.15.05/nasm-2.15.05.tar.xz || exit 1
 tar -xf nasm-2.15.05.tar.xz
 rm nasm-2.15.05.tar.xz
 mv nasm-2.15.05 nasm
 
 # libncurses-6.4
-wget "https://invisible-mirror.net/archives/ncurses/ncurses-6.4.tar.gz"
+wget https://invisible-mirror.net/archives/ncurses/ncurses-6.4.tar.gz || exit 1
 tar -xzf ncurses-6.4.tar.gz
 rm ncurses-6.4.tar.gz
 mv ncurses-6.4 libncurses
