@@ -9,6 +9,10 @@ cp -r /benchmark/src/cyclonedds ./
 
 
 cd cyclonedds
+
+sed -i 's/add_library(idl SHARED/add_library(idl STATIC/' src/idl/CMakeLists.txt
+printf '\nset_target_properties(idl PROPERTIES POSITION_INDEPENDENT_CODE ON)\n' >> src/idl/CMakeLists.txt
+
 mkdir cmakebuild
 cd cmakebuild
 
@@ -19,7 +23,8 @@ cmake .. \
   -DCMAKE_C_FLAGS="${CFLAGS} -fno-omit-frame-pointer -O0" \
   -DCMAKE_CXX_FLAGS="${CXXFLAGS} -fno-omit-frame-pointer -O0" \
   -DCMAKE_EXE_LINKER_FLAGS="${LDFLAGS}" \
-  -DCMAKE_SHARED_LINKER_FLAGS="${LDFLAGS}"
+  -DCMAKE_SHARED_LINKER_FLAGS="${LDFLAGS}" \
+  -DBUILD_SHARED_LIBS=OFF
 
 cmake --build . --target idlc || exit 1
 
