@@ -3,9 +3,9 @@
 mkdir -p /benchmark/bin/afl
 
 export CC="/fuzzer/afl/afl-clang-fast"
-export CFLAGS="-g -fno-omit-frame-pointer -O0"
+export CFLAGS="-g -fno-omit-frame-pointer -Og"
 export CXX="/fuzzer/afl/afl-clang-fast++"
-export CXXFLAGS="-g -fno-omit-frame-pointer -O0"
+export CXXFLAGS="-g -fno-omit-frame-pointer -Og"
 
 ./build_libtiff.sh || exit 1
 cp /build_output/* /benchmark/bin/afl/ || exit 1
