@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y \
     clang-12 clang-18 \
     llvm-12 llvm-12-dev llvm-12-tools \
     llvm-18 llvm-18-dev llvm-18-tools \
+    lld-18 \
     libc6-dev binutils libncurses5 \
     wget apt-transport-https git unzip curl texinfo \
     build-essential libtool libtool-bin gdb cmake pkg-config \
@@ -51,6 +52,13 @@ COPY docker-setup/setup_afl.sh ./
 RUN ./setup_afl.sh && rm -f setup_afl.sh
 COPY docker-setup/build_with_afl.sh ./
 RUN ./build_with_afl.sh && rm -f build_with_afl.sh
+
+# AFL++ (uses LLVM 18 — must NOT conflict with AFL's LLVM 12)
+COPY docker-setup/AFLPP ./AFLPP
+COPY docker-setup/setup_aflpp.sh ./
+RUN ./setup_aflpp.sh && rm -f setup_aflpp.sh
+COPY docker-setup/build_with_aflpp.sh ./
+RUN ./build_with_aflpp.sh && rm -f build_with_aflpp.sh
 
 # Additional scripts and files needed to run experiments.
 RUN mkdir /output /box

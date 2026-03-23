@@ -2,3 +2,7 @@
 	path = docker-setup/AFL
 	url = git@github.com:infosec-sogang/AFL.git
 	branch = timestamp
+[submodule "docker-setup/AFLPP"]
+	path = docker-setup/AFLPP
+	url = git@github.com:infosec-sogang/AFLPP.git
+	branch = timestamp
