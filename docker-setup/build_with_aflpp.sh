@@ -26,11 +26,11 @@ cp /build_output/* /benchmark/bin/aflpp/ || exit 1
 ./build_cyclonedds.sh || exit 1
 cp /build_output/* /benchmark/bin/aflpp/ || exit 1
 
-./build_tcpdump.sh aflpp || exit 1
+./build_tcpdump.sh || exit 1
 cp /build_output/* /benchmark/bin/aflpp/ || exit 1
 
-./build_nasm.sh aflpp || exit 1
+./build_nasm.sh || exit 1
 cp /build_output/* /benchmark/bin/aflpp/ || exit 1
 
-./build_libncurses.sh aflpp || exit 1
+./build_libncurses.sh || exit 1
 cp /build_output/* /benchmark/bin/aflpp/ || exit 1
