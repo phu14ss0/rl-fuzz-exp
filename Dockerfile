@@ -17,7 +17,6 @@ RUN apt-get update && apt-get install -y \
     clang-12 clang-18 \
     llvm-12 llvm-12-dev llvm-12-tools \
     llvm-18 llvm-18-dev llvm-18-tools \
-    lld-18 \
     libc6-dev binutils libncurses5 \
     wget apt-transport-https git unzip curl texinfo \
     build-essential libtool libtool-bin gdb cmake pkg-config \
