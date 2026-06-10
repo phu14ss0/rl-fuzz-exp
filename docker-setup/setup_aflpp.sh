@@ -1,6 +1,5 @@
 #!/bin/bash
 
-cp -r /workspace/AFLPP /fuzzer/aflpp || exit 1
 cd /fuzzer/aflpp || exit 1
 
 # Build AFL++ using LLVM 18 explicitly.
