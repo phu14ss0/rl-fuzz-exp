@@ -14,9 +14,9 @@ WORK="$PWD/work"
 make || exit 1
 make install || exit 1
 
-cp /workspace/harness/libtiff/tiff_read_rgba_fuzzer.c ./
-$CC $CFLAGS -I$WORK/include \
-  tiff_read_rgba_fuzzer.c -o tiff_read_rgba_fuzzer \
+cp /workspace/harness/libtiff/tiff_read_rgba_fuzzer.cc ./
+$CXX $CXXFLAGS -DSTANDALONE -I$WORK/include \
+  tiff_read_rgba_fuzzer.cc -o tiff_read_rgba_fuzzer \
   $WORK/lib/libtiffxx.a $WORK/lib/libtiff.a \
   -lm -lz -ljpeg -Wl,-Bstatic -llzma -Wl,-Bdynamic || exit 1
 

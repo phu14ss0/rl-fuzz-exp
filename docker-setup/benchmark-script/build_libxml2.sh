@@ -16,10 +16,10 @@ cd libxml2
 	--disable-shared || exit 1
 make -j$(nproc) clean
 make -j$(nproc) all || exit 1
-cp /workspace/harness/libxml2/libxml2_xml_read_memory_fuzzer.c ./
+cp /workspace/harness/libxml2/libxml2_xml_read_memory_fuzzer.cc ./
 
-$CC $CFLAGS -Iinclude/ -I"./src/" \
-    libxml2_xml_read_memory_fuzzer.c -o $OUTPUT_BIN \
+$CXX $CXXFLAGS -Iinclude/ -I"./src/" \
+    libxml2_xml_read_memory_fuzzer.cc -o $OUTPUT_BIN \
     .libs/libxml2.a $LDFLAGS $LIBS -lm -lz -llzma || exit 1
 
 cp "./$OUTPUT_BIN" "$INSTALL_DIR/" || exit 1

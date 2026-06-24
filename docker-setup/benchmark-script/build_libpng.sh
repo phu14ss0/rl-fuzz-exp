@@ -12,9 +12,9 @@ autoreconf -f -i
 ./configure --disable-shared || exit 1
 make || exit 1
 
-cp /workspace/harness/libpng/libpng_read_fuzzer.c ./
-$CC $CFLAGS -I. \
-     libpng_read_fuzzer.c -o $OUTPUT_BIN \
+cp /workspace/harness/libpng/libpng_read_fuzzer.cc ./
+$CXX $CXXFLAGS -I. \
+     libpng_read_fuzzer.cc -o $OUTPUT_BIN \
      $LDFLAGS .libs/libpng17.a $LIBS -lz -lm || exit 1
 
 cp "./$OUTPUT_BIN" "$INSTALL_DIR/" || exit 1

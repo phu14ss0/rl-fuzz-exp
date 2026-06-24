@@ -5,8 +5,6 @@
 // Use of this source code is governed by a BSD-style license that may
 // be found in the LICENSE file https://cs.chromium.org/chromium/src/LICENSE
 
-// Last changed in libpng 1.6.35 [July 15, 2018]
-
 // The modifications in 2017 by Glenn Randers-Pehrson include
 // 1. addition of a PNG_CLEANUP macro,
 // 2. setting the option to ignore ADLER32 checksums,
@@ -15,10 +13,12 @@
 // 4. adding read_end_info() and creating an end_info structure.
 // 5. adding calls to png_set_*() transforms commonly used by browsers.
 
-#include <stdlib.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
+
+#include <vector>
 
 #define PNG_INTERNAL
 #include "png.h"
@@ -33,30 +33,42 @@
         &png_handler.end_info_ptr); \
     else if (png_handler.info_ptr) \
       png_destroy_read_struct(&png_handler.png_ptr, &png_handler.info_ptr,\
-        NULL); \
+        nullptr); \
     else \
-      png_destroy_read_struct(&png_handler.png_ptr, NULL, NULL); \
-    png_handler.png_ptr = NULL; \
-    png_handler.row_ptr = NULL; \
-    png_handler.info_ptr = NULL; \
-    png_handler.end_info_ptr = NULL; \
+      png_destroy_read_struct(&png_handler.png_ptr, nullptr, nullptr); \
+    png_handler.png_ptr = nullptr; \
+    png_handler.row_ptr = nullptr; \
+    png_handler.info_ptr = nullptr; \
+    png_handler.end_info_ptr = nullptr; \
   }
 
-typedef struct BufState {
+struct BufState {
   const uint8_t* data;
   size_t bytes_left;
-} BufState;
+};
 
-typedef struct PngObjectHandler {
-  png_infop info_ptr;
-  png_structp png_ptr;
-  png_infop end_info_ptr;
-  png_voidp row_ptr;
-  BufState* buf_state;
-} PngObjectHandler;
+struct PngObjectHandler {
+  png_infop info_ptr = nullptr;
+  png_structp png_ptr = nullptr;
+  png_infop end_info_ptr = nullptr;
+  png_voidp row_ptr = nullptr;
+  BufState* buf_state = nullptr;
+
+  ~PngObjectHandler() {
+    if (row_ptr)
+      png_free(png_ptr, row_ptr);
+    if (end_info_ptr)
+      png_destroy_read_struct(&png_ptr, &info_ptr, &end_info_ptr);
+    else if (info_ptr)
+      png_destroy_read_struct(&png_ptr, &info_ptr, nullptr);
+    else
+      png_destroy_read_struct(&png_ptr, nullptr, nullptr);
+    delete buf_state;
+  }
+};
 
 void user_read_data(png_structp png_ptr, png_bytep data, size_t length) {
-  BufState* buf_state = (BufState*)(png_get_io_ptr(png_ptr));
+  BufState* buf_state = static_cast<BufState*>(png_get_io_ptr(png_ptr));
   if (length > buf_state->bytes_left) {
     png_error(png_ptr, "read error");
   }
@@ -65,19 +77,19 @@ void user_read_data(png_structp png_ptr, png_bytep data, size_t length) {
   buf_state->data += length;
 }
 
-void* limited_malloc(png_structp png_ptr, png_alloc_size_t size) {
+void* limited_malloc(png_structp, png_alloc_size_t size) {
   // libpng may allocate large amounts of memory that the fuzzer reports as
   // an error. In order to silence these errors, make libpng fail when trying
   // to allocate a large amount. This allocator used to be in the Chromium
   // version of this fuzzer.
   // This number is chosen to match the default png_user_chunk_malloc_max.
   if (size > 8000000)
-    return NULL;
+    return nullptr;
 
   return malloc(size);
 }
 
-void default_free(png_structp png_ptr, png_voidp ptr) {
+void default_free(png_structp, png_voidp ptr) {
   return free(ptr);
 }
 
@@ -86,24 +98,25 @@ static const int kPngHeaderSize = 8;
 // Entry point for LibFuzzer.
 // Roughly follows the libpng book example:
 // http://www.libpng.org/pub/png/book/chapter13.html
-int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   if (size < kPngHeaderSize) {
     return 0;
   }
 
-  if (png_sig_cmp(data, 0, kPngHeaderSize)) {
+  std::vector<unsigned char> v(data, data + size);
+  if (png_sig_cmp(v.data(), 0, kPngHeaderSize)) {
     // not a PNG.
     return 0;
   }
 
   PngObjectHandler png_handler;
-  png_handler.png_ptr = NULL;
-  png_handler.row_ptr = NULL;
-  png_handler.info_ptr = NULL;
-  png_handler.end_info_ptr = NULL;
+  png_handler.png_ptr = nullptr;
+  png_handler.row_ptr = nullptr;
+  png_handler.info_ptr = nullptr;
+  png_handler.end_info_ptr = nullptr;
 
   png_handler.png_ptr = png_create_read_struct
-    (PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
+    (PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
   if (!png_handler.png_ptr) {
     return 0;
   }
@@ -121,7 +134,7 @@ int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   }
 
   // Use a custom allocator that fails for large allocations to avoid OOM.
-  png_set_mem_fn(png_handler.png_ptr, NULL, limited_malloc, default_free);
+  png_set_mem_fn(png_handler.png_ptr, nullptr, limited_malloc, default_free);
 
   png_set_crc_action(png_handler.png_ptr, PNG_CRC_QUIET_USE, PNG_CRC_QUIET_USE);
 #ifdef PNG_IGNORE_ADLER32
@@ -129,7 +142,7 @@ int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
 #endif
 
   // Setting up reading from buffer.
-  png_handler.buf_state = (BufState*) malloc(sizeof(BufState));
+  png_handler.buf_state = new BufState();
   png_handler.buf_state->data = data + kPngHeaderSize;
   png_handler.buf_state->bytes_left = size - kPngHeaderSize;
   png_set_read_fn(png_handler.png_ptr, png_handler.buf_state, user_read_data);
@@ -184,7 +197,7 @@ int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   for (int pass = 0; pass < passes; ++pass) {
     for (png_uint_32 y = 0; y < height; ++y) {
       png_read_row(png_handler.png_ptr,
-                   (png_bytep) png_handler.row_ptr, NULL);
+                   static_cast<png_bytep>(png_handler.row_ptr), nullptr);
     }
   }
 
@@ -194,35 +207,45 @@ int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   return 0;
 }
 
+// ---------------------------------------------------------------------------
+// Standalone driver (not part of the upstream OSS-Fuzz harness). Reads a single
+// input file given on the command line and feeds it to LLVMFuzzerTestOneInput
+// once, so the binary can run under AFL (@@), replay, and coverage measurement.
+#include <stdio.h>
+
 int main(int argc, char* argv[]) {
-    if (argc < 2) {
-        printf("Usage: %s <png_file>\n", argv[0]);
-        return 1;
-    }
+  if (argc < 2) {
+    printf("Usage: %s <png_file>\n", argv[0]);
+    return 1;
+  }
 
-    FILE *file = fopen(argv[1], "rb");
-    if (!file) {
-        perror("Failed to open file");
-        return 1;
-    }
+  FILE* file = fopen(argv[1], "rb");
+  if (!file) {
+    perror("Failed to open file");
+    return 1;
+  }
 
-    fseek(file, 0, SEEK_END);
-    size_t size = ftell(file);
-    rewind(file);
+  fseek(file, 0, SEEK_END);
+  size_t size = ftell(file);
+  rewind(file);
 
-    uint8_t *data = (uint8_t*)malloc(size);
-    if (!data) {
-        perror("Memory allocation failed");
-        fclose(file);
-        return 1;
-    }
-
-    fread(data, 1, size, file);
+  uint8_t* data = static_cast<uint8_t*>(malloc(size));
+  if (!data) {
+    perror("Memory allocation failed");
     fclose(file);
+    return 1;
+  }
 
-    // Fuzzing 함수 실행
-    LLVMFuzzerTestOneInput(data, size);
-
+  if (fread(data, 1, size, file) != size) {
+    perror("Failed to read file");
+    fclose(file);
     free(data);
-    return 0;
+    return 1;
+  }
+  fclose(file);
+
+  LLVMFuzzerTestOneInput(data, size);
+
+  free(data);
+  return 0;
 }
