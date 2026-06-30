@@ -40,7 +40,7 @@ def replay_testcase(prog, cmdline, input_name, tc_csv, output_path):
         else:
             run_cmd("cp %s %s" % (input_file, input_name))
             exec_cmdline = cmdline
-        cmd = "LLVM_PROFILE_FILE=\"/coverage/%d.profraw\" timeout -k 30 300 %s %s" % (ind, prog, exec_cmdline)
+        cmd = "LLVM_PROFILE_FILE=\"/coverage/%d.profraw\" timeout -k 3 10 %s %s" % (ind, prog, exec_cmdline)
         print("[*] Running: %s" % cmd)
         run_cmd(cmd)
         if ind == 1:
