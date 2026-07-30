@@ -10,9 +10,9 @@ rm -rf /output/*
 rm -rf /box/*
 cd /box
 
-# TODO: Try removing these options later.
 export AFL_NO_AFFINITY=1
 export AFL_SKIP_CRASHES=1
+export AFL_FRAMESHIFT_DISABLE=1
 
 date "+%s%3N" > "/output/start.txt"
 cp -r /benchmark/seed/$4 ./seed
