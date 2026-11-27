@@ -1,0 +1,56 @@
+diff --git a/src/afl-fuzz-bitmap.c b/src/afl-fuzz-bitmap.c
+index 0a9242a..ceec8ea 100644
+--- a/src/afl-fuzz-bitmap.c
++++ b/src/afl-fuzz-bitmap.c
+@@ -515,6 +515,16 @@ save_if_interesting(afl_state_t *afl, void *mem, u32 len, u8 fault) {
+     close(fd);
+     add_to_queue(afl, queue_fn, len, 0);
+ 
++    u8 *birth_path = alloc_printf("%s/tc_birth.csv", afl->out_dir);
++    FILE *birth_file = fopen(birth_path, "a");
++    if (unlikely(!birth_file)) { PFATAL("Unable to open '%s'", birth_path); }
++    ck_free(birth_path);
++    if (fprintf(birth_file, "\"%s\",%llu\n", queue_fn,
++                (get_cur_time() + afl->prev_run_time - afl->start_time) / 1000) < 0) {
++      PFATAL("Unable to write tc_birth.csv");
++    }
++    if (fclose(birth_file)) { PFATAL("Unable to close tc_birth.csv"); }
++
+ #ifdef INTROSPECTION
+     if (afl->custom_mutators_count && afl->current_custom_fuzz) {
+ 
+diff --git a/src/afl-fuzz-init.c b/src/afl-fuzz-init.c
+index fe15e26..81c63db 100644
+--- a/src/afl-fuzz-init.c
++++ b/src/afl-fuzz-init.c
+@@ -1256,6 +1256,11 @@ void pivot_inputs(afl_state_t *afl) {
+ 
+   struct queue_entry *q;
+   u32                 id = 0, i;
++  u8 *                birth_path = alloc_printf("%s/tc_birth.csv", afl->out_dir);
++  FILE *              birth_file = fopen(birth_path, "w");
++
++  if (unlikely(!birth_file)) { PFATAL("Unable to create '%s'", birth_path); }
++  ck_free(birth_path);
+ 
+   ACTF("Creating hard links for all input files...");
+ 
+@@ -1345,6 +1350,9 @@ void pivot_inputs(afl_state_t *afl) {
+     link_or_copy(q->fname, nfn);
+     ck_free(q->fname);
+     q->fname = nfn;
++    if (fprintf(birth_file, "\"%s\",0\n", nfn) < 0) {
++      PFATAL("Unable to write tc_birth.csv");
++    }
+ 
+     /* Make sure that the passed_det value carries over, too. */
+ 
+@@ -1354,6 +1362,8 @@ void pivot_inputs(afl_state_t *afl) {
+ 
+   }
+ 
++  if (fclose(birth_file)) { PFATAL("Unable to close tc_birth.csv"); }
++
+   if (afl->in_place_resume) { nuke_resume_dir(afl); }
+ 
+ }

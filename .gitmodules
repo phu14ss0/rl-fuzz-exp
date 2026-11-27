@@ -1,4 +1,0 @@
-[submodule "docker-setup/AFLPP"]
-	path = docker-setup/AFLPP
-	url = git@github.com:infosec-sogang/AFLPP.git
-	branch = timestamp
