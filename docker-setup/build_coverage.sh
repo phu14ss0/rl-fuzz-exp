@@ -9,29 +9,5 @@ export CXXFLAGS="-g -fprofile-instr-generate -fcoverage-mapping"
 export LDFLAGS="-fprofile-instr-generate -fcoverage-mapping"
 export PATH=/usr/lib/llvm-18/bin:$PATH
 
-./build_libtiff.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
 ./build_binutils.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_libxml2.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_libpng.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_libming.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_cyclonedds.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_tcpdump.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_nasm.sh || exit 1
-cp /build_output/* /benchmark/bin/cov/ || exit 1
-
-./build_libncurses.sh || exit 1
 cp /build_output/* /benchmark/bin/cov/ || exit 1

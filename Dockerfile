@@ -45,12 +45,6 @@ COPY docker-setup/harness /workspace/harness
 COPY docker-setup/build_coverage.sh ./
 RUN ./build_coverage.sh && rm -f build_coverage.sh
 
-# AFL
-COPY docker-setup/AFL /fuzzer/afl
-COPY docker-setup/setup_afl.sh ./
-RUN ./setup_afl.sh && rm -f setup_afl.sh
-COPY docker-setup/build_with_afl.sh ./
-RUN ./build_with_afl.sh && rm -f build_with_afl.sh
 
 # AFL++ (uses LLVM 18 — must NOT conflict with AFL's LLVM 12)
 COPY docker-setup/AFLPP /fuzzer/aflpp

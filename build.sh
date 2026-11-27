@@ -1,2 +1,2 @@
 #!/bin/bash
-docker build -t fuzz-exp -f Dockerfile .
+docker build -t rl-fuzz-exp -f Dockerfile .
