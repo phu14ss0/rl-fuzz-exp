@@ -7,9 +7,9 @@ from utils import *
 
 BASE_DIR = os.path.join(os.path.dirname(__file__), os.pardir)
 CWD = os.path.abspath(os.getcwd())
-IMAGE_NAME = "fuzz-exp"
+IMAGE_NAME = "rl-fuzz-exp"
 OUTDIR_ROOT = "output"
-SUPPORTED_FUZZERS = ["afl", "aflpp"]
+SUPPORTED_FUZZERS = ["aflpp"]
 
 work_queue = queue.Queue()
 

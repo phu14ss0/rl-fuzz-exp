@@ -39,12 +39,10 @@ WORKDIR /workspace
 COPY docker-setup/download_benchmark.sh ./
 RUN ./download_benchmark.sh && rm -f download_benchmark.sh
 COPY docker-setup/benchmark-script ./
-COPY docker-setup/harness /workspace/harness
 
 # Coverage measurement
 COPY docker-setup/build_coverage.sh ./
 RUN ./build_coverage.sh && rm -f build_coverage.sh
-
 
 # AFL++ (uses LLVM 18 — must NOT conflict with AFL's LLVM 12)
 COPY docker-setup/AFLPP /fuzzer/aflpp
