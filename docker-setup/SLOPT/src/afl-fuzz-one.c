@@ -29,6 +29,7 @@
 #include "cmplog.h"
 
 #include <math.h>
+#include <errno.h>
 #include <gsl/gsl_rng.h>
 #include <gsl/gsl_randist.h>
 
@@ -698,7 +699,25 @@ int klucb_select_arm(afl_state_t *afl, klucb_t *inst, u8* mask) {
   return selected_idx;
 }
 
+static double ts_prior(const char *name) {
+  char *value = getenv(name);
+  char *end;
+  double prior;
+
+  if (!value) return 1.0;
+
+  errno = 0;
+  prior = strtod(value, &end);
+  if (value == end || *end || errno == ERANGE || !isfinite(prior) || prior <= 0.0) {
+    FATAL("%s must be a positive finite number", name);
+  }
+
+  return prior;
+}
+
 int ts_select_arm(afl_state_t *afl, ts_t* inst, u8* mask) {
+  static double prior_alpha, prior_beta;
+  static u8 initialized;
   int i;
   int n = inst->n_arms;
   normal_bandit_arm *slots = inst->arms;
@@ -706,13 +725,19 @@ int ts_select_arm(afl_state_t *afl, ts_t* inst, u8* mask) {
   double max_sampled = -1;
   int selected_idx = 0;
 
+  if (!initialized) {
+    prior_alpha = ts_prior("SLOPT_TS_ALPHA");
+    prior_beta = ts_prior("SLOPT_TS_BETA");
+    initialized = 1;
+  }
+
   for (i = 0; i < n; i++) {
     if (mask && mask[i]) continue;
 
     u64 total_rewards = normal_total_rewards(&slots[i]);
-    u64 a = total_rewards + 1;
-    u64 b = normal_num_selected(&slots[i]) - total_rewards + 1;
-    double sampled = gsl_ran_beta(afl->gsl_rng_state, (double)a, (double)b);
+    double a = (double)total_rewards + prior_alpha;
+    double b = (double)(normal_num_selected(&slots[i]) - total_rewards) + prior_beta;
+    double sampled = gsl_ran_beta(afl->gsl_rng_state, a, b);
     if (sampled > max_sampled) {
       max_sampled = sampled;
       selected_idx = i;

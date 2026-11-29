@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import sys, os, time, queue
+import sys, os, time, queue, math
 from threading import Thread
 from config import *
 from utils import *
@@ -16,6 +16,9 @@ work_queue = queue.Queue()
 def spawn_container(container, worker_id):
     option = "-dit --rm --name %s " % container
     option += "--cpuset-cpus=%d -m=%dg " % (worker_id, MEM_PER_CONTAINER)
+    for name in ("SLOPT_TS_ALPHA", "SLOPT_TS_BETA"):
+        if name in os.environ:
+            option += "-e %s " % name
     cmd = "docker run %s %s" % (option, IMAGE_NAME)
     run_cmd(cmd)
 
@@ -64,6 +67,9 @@ def log(outdir_base):
         f.write("Iterations: %s\n" % iters)
         f.write("Start Time: %d\n" % start_time)
         f.write("Commit Hash: %s\n" % commit_hash)
+        if fuzzer == "slopt":
+            f.write("TS Alpha: %s\n" % os.environ.get("SLOPT_TS_ALPHA", "1.0"))
+            f.write("TS Beta: %s\n" % os.environ.get("SLOPT_TS_BETA", "1.0"))
 
 
 def main():
@@ -83,6 +89,17 @@ def main():
     if fuzzer not in SUPPORTED_FUZZERS:
         print("Invalid fuzzer name provided")
         exit(1)
+
+    if fuzzer == "slopt":
+        for name in ("SLOPT_TS_ALPHA", "SLOPT_TS_BETA"):
+            if name in os.environ:
+                try:
+                    value = float(os.environ[name])
+                except ValueError:
+                    value = 0
+                if not math.isfinite(value) or value <= 0:
+                    print("%s must be a positive finite number" % name)
+                    exit(1)
 
     if os.path.exists(outdir_base):
         print("Output directory (%s) already exists" % outdir_base)
