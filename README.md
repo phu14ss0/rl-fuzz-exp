@@ -1,4 +1,4 @@
-# coverage-experiment
+# RL Fuzzing coverage experiment
 Experimental setup repository for coverage-based fuzzing
 
 ## SLOPT Thompson Sampling prior
