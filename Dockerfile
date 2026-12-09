@@ -58,6 +58,13 @@ RUN ./setup_slopt.sh && rm -f setup_slopt.sh slopt-tc-birth.patch
 COPY docker-setup/build_with_slopt.sh ./
 RUN ./build_with_slopt.sh && rm -f build_with_slopt.sh
 
+# SLOPT+ss
+COPY docker-setup/SLOPT+ss /fuzzer/slopt+ss
+COPY docker-setup/slopt-tc-birth.patch docker-setup/setup_slopt+ss.sh ./
+RUN ./setup_slopt+ss.sh && rm -f setup_slopt+ss.sh slopt-tc-birth.patch
+COPY docker-setup/build_with_slopt+ss.sh ./
+RUN ./build_with_slopt+ss.sh && rm -f build_with_slopt+ss.sh
+
 # Additional scripts and files needed to run experiments.
 RUN mkdir /output /box /coverage
 COPY docker-setup/seed /benchmark/seed
